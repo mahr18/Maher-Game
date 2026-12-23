@@ -156,11 +156,10 @@ func _build_insect(team: int) -> Dictionary:
 		for child in model.find_children("*Wing*", "Node3D", true, false):
 			wings.append(child)
 			if child is MeshInstance3D: # FBX import drops wing alpha
-				var wm := StandardMaterial3D.new()
-				wm.albedo_color = Color(0.85, 0.95, 1.0, 0.42)
-				wm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-				wm.cull_mode = BaseMaterial3D.CULL_DISABLED
-				wm.roughness = 0.3
+				# same membrane material the character renders use, so the
+				# in-match look and the art stills stay one design
+				var wm := ShaderMaterial.new()
+				wm.shader = load("res://assets/shaders/wing.gdshader")
 				(child as MeshInstance3D).material_override = wm
 		wings.sort_custom(func(a: Node, b: Node) -> bool: return a.name < b.name)
 		var anim: AnimationPlayer = model.find_child("AnimationPlayer", true, false)
