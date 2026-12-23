@@ -155,7 +155,25 @@ func _apply_obstacles(e: Entity) -> void:
 		var dist := d.length()
 		if dist < SimConfig.RADIUS:
 			if dist < 0.0001:
-				e.pos.y = c.y + half.y + SimConfig.RADIUS
+				# fully inside the box: leave through the nearest face instead of
+				# always popping out of the top (that pop read as a sudden jump)
+				var best_axis := 0
+				var best_dist := INF
+				var best_sign := 1.0
+				for a in 3:
+					var to_pos: float = (c[a] + half[a]) - e.pos[a]
+					var to_neg: float = e.pos[a] - (c[a] - half[a])
+					if to_pos < best_dist:
+						best_dist = to_pos
+						best_axis = a
+						best_sign = 1.0
+					if to_neg < best_dist:
+						best_dist = to_neg
+						best_axis = a
+						best_sign = -1.0
+				e.pos[best_axis] = c[best_axis] + best_sign * (half[best_axis] + SimConfig.RADIUS)
+				if e.vel[best_axis] * best_sign < 0.0:
+					e.vel[best_axis] = 0.0
 			else:
 				e.pos = closest + d / dist * SimConfig.RADIUS
 				var n := d / dist

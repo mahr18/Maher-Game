@@ -589,7 +589,7 @@ func start_match(cfg: Dictionary = {}) -> void:
 	playing = true
 	paused = false
 	set_3d_visible(true)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_set_mouse_capture(true)
 	ui.go("hud", {}, false)
 	ui.stack.clear()
 	hud = ui.current as HudScreen
@@ -598,13 +598,20 @@ func start_match(cfg: Dictionary = {}) -> void:
 func leave_match() -> void:
 	playing = false
 	paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_set_mouse_capture(false)
 	set_3d_visible(false)
+
+
+func _set_mouse_capture(on: bool) -> void:
+	# Safari/iOS has no pointer lock; asking for it there is meaningless
+	if OS.has_feature("web"):
+		return
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if on else Input.MOUSE_MODE_VISIBLE
 
 
 func set_paused(v: bool) -> void:
 	paused = v
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if v else Input.MOUSE_MODE_CAPTURED
+	_set_mouse_capture(not v)
 
 
 func set_3d_visible(v: bool) -> void:
@@ -663,6 +670,14 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		if local != null:
 			local.release_all()
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		# Android back / browser back should reach the pause menu, not quit
+		if playing and not paused:
+			set_paused(true)
+			ui.go("pause", {}, false)
+		elif paused:
+			set_paused(false)
+			ui.go("hud", {}, false)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -738,7 +753,7 @@ func _process(delta: float) -> void:
 func _end_match() -> void:
 	playing = false
 	paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_set_mouse_capture(false)
 	var ts := world.team_scores()
 	var me = world.entities[player_id]
 	var won: bool = world.winner == player_team
