@@ -120,8 +120,10 @@ func _build() -> void:
 	UIW.flip(mosq)
 	rp.add_child(mosq)
 
-	var note := UIW.lbl("بيانات تجريبية — لا يوجد حساب على خادم", UIT.SMALL,
-		Color(1, 0.85, 0.55), HORIZONTAL_ALIGNMENT_CENTER)
+	# Player-facing, and true: there is no account server yet, and progress now
+	# really does survive a restart on this device.
+	var note := UIW.lbl("وضع تجريبي — تقدمك محفوظ على هذا الجهاز", UIT.SMALL,
+		Color(0.72, 0.95, 1.0), HORIZONTAL_ALIGNMENT_CENTER)
 	note.position = Vector2(400, 830)
 	note.size = Vector2(800, 24)
 	add_child(note)
