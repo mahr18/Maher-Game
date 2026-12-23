@@ -60,14 +60,38 @@ func _ready() -> void:
 	_layout()
 
 
+func _safe_rect(vp: Vector2) -> Rect2:
+	## The usable part of the screen: phone notch, home bar and rounded corners
+	## excluded. Everything inside the 1600x900 stage is fitted into this rect,
+	## so no button can land under the notch.
+	var safe := Rect2(Vector2.ZERO, vp)
+	# Only phones have a meaningful safe area. On desktop the OS "safe area" is the
+	# whole display, which would shrink the stage for no reason.
+	if OS.has_feature("mobile") and DisplayServer.get_name() != "headless":
+		var win: Vector2i = DisplayServer.window_get_size()
+		var sa: Rect2i = DisplayServer.get_display_safe_area()
+		if win.x > 0 and win.y > 0 and sa.size.x > 0 and sa.size.y > 0:
+			var k: Vector2 = vp / Vector2(win)
+			safe = Rect2(Vector2(sa.position) * k, Vector2(sa.size) * k)
+	# tests and captures can force insets: --safe=left,top,right,bottom (screen px)
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--safe="):
+			var parts: PackedStringArray = a.trim_prefix("--safe=").split(",")
+			if parts.size() == 4:
+				safe = Rect2(Vector2(float(parts[0]), float(parts[1])),
+					vp - Vector2(float(parts[0]) + float(parts[2]), float(parts[1]) + float(parts[3])))
+	return safe
+
+
 func _layout() -> void:
 	var vp: Vector2 = get_viewport_rect().size
 	size = vp
 	fill.position = Vector2.ZERO
 	fill.size = vp
-	var s: float = minf(vp.x / UIT.SCREEN.x, vp.y / UIT.SCREEN.y)
+	var safe := _safe_rect(vp)
+	var s: float = minf(safe.size.x / UIT.SCREEN.x, safe.size.y / UIT.SCREEN.y)
 	stage.scale = Vector2(s, s)
-	stage.position = (vp - UIT.SCREEN * s) * 0.5
+	stage.position = safe.position + (safe.size - UIT.SCREEN * s) * 0.5
 
 
 func go(name: String, args: Dictionary = {}, remember: bool = true) -> UIScreen:
