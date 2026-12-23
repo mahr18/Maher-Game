@@ -14,12 +14,14 @@ func _process(_d: float) -> bool:
 		game.start_match({"team": 0, "size": 4})
 	if f == 25:
 		cube = MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = Vector3(6, 6, 6)
+		var bm := SphereMesh.new()
+		bm.radius = 2.0
+		bm.height = 4.0
 		cube.mesh = bm
 		var m := StandardMaterial3D.new()
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		m.albedo_color = Color(1, 0, 1)
+		m.albedo_color = Color(1, 0, 1, 0.55)
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.no_depth_test = true
 		cube.material_override = m
 		var me = game.world.entities[game.player_id]

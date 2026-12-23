@@ -13,6 +13,8 @@ var accumulator: float = 0.0
 var bodies: Array = [] # {root, wings:[l,r], bank, pitch_vis, prev_yaw, flap}
 var proj_pool: Array = []
 var burst_pool: Array = [] # pooled hit bursts {node,t} (view only)
+var pulse_pool: Array = [] # pooled pulse bubbles {node,mat,dir,origin,t} (view only)
+const PULSE_BUBBLES := 12
 var camera: Camera3D
 var playing: bool = false
 var paused: bool = false
@@ -322,6 +324,65 @@ func _spawn_hit_burst(pos: Vector3, team: int) -> void:
 	node.visible = true
 	var col := Color(0.35, 0.95, 0.90) if team == 0 else Color(0.85, 0.45, 1.0)
 	(node.material_override as StandardMaterial3D).albedo_color = Color(col, 0.55)
+
+func _make_pulse_bubble() -> Dictionary:
+	## Same visual language as the projectiles: a translucent bubble, so the
+	## pulse reads as part of the game rather than a debug ring.
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.34
+	sm.height = 0.68
+	mi.mesh = sm
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.62, 0.92, 1.0, 0.55)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.roughness = 0.06
+	mat.metallic = 0.10
+	mat.rim_enabled = true
+	mat.rim = 0.95
+	mat.rim_tint = 0.95
+	mat.emission_enabled = true
+	mat.emission = Color(0.30, 0.62, 0.95)
+	mat.emission_energy_multiplier = 0.45
+	mi.material_override = mat
+	mi.visible = false
+	add_child(mi)
+	return {"node": mi, "mat": mat, "dir": Vector3.ZERO, "origin": Vector3.ZERO, "t": 1.0}
+
+
+func _spawn_pulse_bubbles(pos: Vector3, team: int) -> void:
+	while pulse_pool.size() < PULSE_BUBBLES:
+		pulse_pool.append(_make_pulse_bubble())
+	var col := Color(0.62, 0.92, 1.0, 0.55) if team == 0 else Color(0.85, 0.62, 1.0, 0.55)
+	for i in PULSE_BUBBLES:
+		var item: Dictionary = pulse_pool[i]
+		var ang: float = TAU * float(i) / float(PULSE_BUBBLES)
+		item["dir"] = Vector3(cos(ang), 0.0, sin(ang))
+		item["origin"] = pos
+		item["t"] = 0.0
+		(item["mat"] as StandardMaterial3D).albedo_color = col
+		(item["node"] as MeshInstance3D).visible = true
+
+
+func _update_pulse_bubbles(delta: float) -> void:
+	var dur: float = float(SimConfig.SPECIAL_TICKS) / 60.0
+	for item in pulse_pool:
+		if float(item["t"]) >= 1.0:
+			continue
+		item["t"] = minf(1.0, float(item["t"]) + delta / dur)
+		var t: float = item["t"]
+		var node: MeshInstance3D = item["node"]
+		var dir: Vector3 = item["dir"]
+		var origin: Vector3 = item["origin"]
+		var r: float = lerpf(0.7, SimConfig.SPECIAL_RADIUS, t)
+		node.position = origin + dir * r
+		node.scale = Vector3.ONE * lerpf(1.0, 1.6, t)
+		var m := item["mat"] as StandardMaterial3D
+		var c := m.albedo_color
+		c.a = 0.55 * (1.0 - t * t)
+		m.albedo_color = c
+		node.visible = t < 1.0
+
 
 func _update_bursts(delta: float) -> void:
 	for item in burst_pool:
@@ -732,6 +793,14 @@ func _process(delta: float) -> void:
 	_update_bodies(delta)
 	_update_projectiles()
 	_update_bursts(delta)
+	if world != null and not world.pulses.is_empty():
+		for pu in world.pulses:
+			_spawn_pulse_bubbles(pu["pos"], int(pu["team"]))
+			if hit_player != null:
+				hit_player.pitch_scale = 0.55
+				hit_player.play()
+		world.pulses.clear()
+	_update_pulse_bubbles(delta)
 	_update_audio()
 	if not playing:
 		return
