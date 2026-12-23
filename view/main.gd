@@ -7,8 +7,30 @@ var bots: Array = [] # BotBrain per entity id (null = player)
 var local := LocalInput.new()
 var player_id: int
 var bot_id: int
-var coins: int = 12450
-var gems: int = 320
+## Currency lives in the saved player state, so anything that spends or earns
+## writes straight through to disk instead of only changing the screen.
+var coins: int:
+	get:
+		var p := _player_state()
+		return p.coins if p != null else 12450
+	set(v):
+		var p := _player_state()
+		if p != null:
+			p.coins = v
+			p.save_state()
+var gems: int:
+	get:
+		var p := _player_state()
+		return p.gems if p != null else 320
+	set(v):
+		var p := _player_state()
+		if p != null:
+			p.gems = v
+			p.save_state()
+
+
+func _player_state() -> Node:
+	return get_node_or_null("/root/Player")
 var accumulator: float = 0.0
 var bodies: Array = [] # {root, wings:[l,r], bank, pitch_vis, prev_yaw, flap}
 var proj_pool: Array = []
