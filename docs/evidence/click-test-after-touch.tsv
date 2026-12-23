@@ -1,0 +1,92 @@
+friends	0	نسخ	notice
+friends	1	انضم	notice
+friends	2	ادعُ	notice
+friends	3	انضم	notice
+friends	4	ادعُ	notice
+friends	5	انضم	notice
+friends	6	ادعُ	notice
+friends	7	انضم	notice
+friends	8	ادعُ	notice
+friends	9	أضف	notice
+friends	10	المحجوبون	state
+friends	11	الطلبات (3)	state
+friends	12	الكل	state
+friends	13	المتصلون	state
+friends	14	icon	nav:lobby
+lobby	0	انضمام لغرفة	nav:room
+lobby	1	إنشاء غرفة	nav:room
+lobby	2	معركة فريق 4v4	nav:mode
+lobby	3	العب	nav:mode
+lobby	4	الناموس	state
+lobby	5	الذباب	state
+lobby	6	دعوة الفريق	nav:friends
+lobby	7	المتجر	nav:shop
+lobby	8	المخزون	nav:inventory
+lobby	9	المهام	nav:missions
+lobby	10	الأحداث	nav:events
+lobby	11	icon	nav:settings
+lobby	12	icon	nav:notifications
+lobby	13	icon	nav:profile
+shop	0	قيد التطوير	notice
+shop	1	قيد التطوير	notice
+shop	2	قيد التطوير	notice
+shop	3	قيد التطوير	notice
+shop	4	قيد التطوير	notice
+shop	5	قيد التطوير	notice
+shop	6	قيد التطوير	notice
+shop	7	الجواهر	state
+shop	8	العملات	state
+shop	9	الفقاعات	state
+shop	10	الأسلحة	state
+shop	11	السكنات	state
+shop	12	icon	nav:lobby
+inventory	0	تجهيز السكن	notice
+inventory	1	قفل	notice
+inventory	2	قيد التطوير	notice
+inventory	3	قيد التطوير	notice
+inventory	4	قيد التطوير	notice
+inventory	5	قيد التطوير	notice
+inventory	6	قيد التطوير	notice
+inventory	7	العناصر	state
+inventory	8	الأسلحة	state
+inventory	9	السكنات	state
+inventory	10	icon	nav:lobby
+room	0	دعوة أصدقاء	nav:friends
+room	1	إنشاء	nav:search
+room	2	6v6	state
+room	3	4v4	state
+room	4	2v2	state
+room	5	غرفة النوم	nav:map
+room	6	معركة فريق	nav:mode
+room	7	icon	nav:lobby
+room	8	انضمام لغرفة	state
+room	9	إنشاء غرفة	state
+settings	0	icon	nav:lobby
+settings	1	تطبيق	state
+settings	2	إعادة ضبط	state
+settings	3	icon	state
+settings	4	icon	state
+settings	5	30	state
+settings	6	60	state
+settings	7	90	state
+settings	8	120	state
+settings	9	منخفض	state
+settings	10	متوسط	state
+settings	11	عالٍ	state
+settings	12	فائق	state
+settings	13	حول	state
+weapons	0	تطوير — 250	notice
+weapons	1	قريباً	notice
+weapons	2	قيد التطوير	notice
+weapons	3	قيد التطوير	notice
+weapons	4	قيد التطوير	notice
+weapons	5	قيد التطوير	notice
+weapons	6	مجهّز	notice
+weapons	7	icon	nav:lobby
+notifications	0	حارب	notice
+notifications	1	اذهب	notice
+notifications	2	استلم	notice
+notifications	3	انضم	notice
+notifications	4	اقبل	notice
+notifications	5	تحديد الكل كمقروء	notice
+notifications	6	icon	nav:lobby

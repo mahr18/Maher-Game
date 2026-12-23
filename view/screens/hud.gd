@@ -216,6 +216,11 @@ func _build() -> void:
 	add_child(respawn_label)
 
 
+func joy_hit(p: Vector2) -> bool:
+	## generous hit area around the stick so the thumb does not need to be exact
+	return Rect2(joy_base.position - Vector2(56, 56), joy_base.size + Vector2(112, 112)).has_point(p)
+
+
 func _round_button(_tag: String, label_text: String, px: float, fill: Color, rim: Color,
 		on_press: Callable) -> Button:
 	var b := Button.new()

@@ -651,10 +651,42 @@ func _apply_volume(v: float) -> void:
 	AudioServer.set_bus_mute(0, v <= 0.01)
 
 
+func _touch_kind(pos: Vector2) -> String:
+	# left thumb inside the stick circle moves; anything else looks around
+	if hud != null and hud.joy_hit(pos):
+		return "move"
+	return "look"
+
+
+func _notification(what: int) -> void:
+	# Safari/iOS can take focus away mid-press; never leave a control stuck on
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		if local != null:
+			local.release_all()
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	# touch drags also arrive as emulated mouse motion; while a finger is down the
+	# touch path owns the camera, so the same drag is never applied twice
 	if event is InputEventMouseMotion and playing and not paused \
-			and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
+			and (local == null or local.fingers.is_empty()):
 		local.on_mouse_motion(event.relative)
+	if event is InputEventScreenTouch:
+		var t := event as InputEventScreenTouch
+		if playing and not paused:
+			if t.pressed:
+				local.begin_finger(t.index, t.position, _touch_kind(t.position))
+			else:
+				local.end_finger(t.index)
+			get_viewport().set_input_as_handled()
+		return
+	if event is InputEventScreenDrag:
+		var d := event as InputEventScreenDrag
+		if playing and not paused:
+			local.drag_finger(d.index, d.position)
+			get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M:
 		AudioServer.set_bus_mute(0, not AudioServer.is_bus_mute(0))
 	if event is InputEventKey and event.pressed and not event.echo \
