@@ -215,7 +215,7 @@ func _language(p: Control) -> void:
 
 
 func _account(p: Control) -> void:
-	var name_l := UIW.lbl("اللاعب: " + SampleData.PLAYER_NAME, UIT.BODY, UIT.WHITE, HORIZONTAL_ALIGNMENT_RIGHT, true)
+	var name_l := UIW.lbl("اللاعب: " + Player.player_name, UIT.BODY, UIT.WHITE, HORIZONTAL_ALIGNMENT_RIGHT, true)
 	name_l.position = Vector2(40, 40)
 	name_l.size = Vector2(1000, 28)
 	p.add_child(name_l)

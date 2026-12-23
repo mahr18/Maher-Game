@@ -96,7 +96,7 @@ func _build_victory() -> void:
 	mvp.add_theme_stylebox_override("panel", UIT.box(Color(0.25, 0.18, 0.04, 0.95), 16, 2, UIT.GOLD))
 	mvp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rw.add_child(mvp)
-	var ml := UIW.lbl("الأفضل: " + SampleData.PLAYER_NAME, UIT.BODY, UIT.GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
+	var ml := UIW.lbl("الأفضل: " + Player.player_name, UIT.BODY, UIT.GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
 	ml.position = Vector2(0, 14)
 	ml.size = Vector2(260, 28)
 	mvp.add_child(ml)

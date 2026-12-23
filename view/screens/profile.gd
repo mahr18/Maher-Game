@@ -17,18 +17,18 @@ func _build() -> void:
 	var av := UIW.avatar("res://assets/ui/chars/avatar_fly.png", 150)
 	av.position = Vector2(145, 24)
 	lp.add_child(av)
-	var nm := UIW.title(SampleData.PLAYER_NAME, 34)
+	var nm := UIW.title(Player.player_name, 34)
 	nm.position = Vector2(0, 190)
 	nm.size = Vector2(440, 46)
 	lp.add_child(nm)
-	var lv := UIW.lbl("المستوى 12", UIT.BODY, UIT.TEAL, HORIZONTAL_ALIGNMENT_CENTER, true)
+	var lv := UIW.lbl("المستوى " + str(Player.level), UIT.BODY, UIT.TEAL, HORIZONTAL_ALIGNMENT_CENTER, true)
 	lv.position = Vector2(0, 240)
 	lv.size = Vector2(440, 26)
 	lp.add_child(lv)
 	var xp := UIW.bar(2450, 3000, UIT.TEAL, 380, 16)
 	xp.position = Vector2(30, 274)
 	lp.add_child(xp)
-	var xpl := UIW.lbl("2,450 / 3,000", UIT.TINY, UIT.GREY, HORIZONTAL_ALIGNMENT_CENTER)
+	var xpl := UIW.lbl(_num(Player.xp) + " / " + _num(Player.xp_next), UIT.TINY, UIT.GREY, HORIZONTAL_ALIGNMENT_CENTER)
 	xpl.position = Vector2(0, 296)
 	xpl.size = Vector2(440, 20)
 	lp.add_child(xpl)
@@ -55,7 +55,8 @@ func _build() -> void:
 	st.position = Vector2(0, 10)
 	st.size = Vector2(380, 26)
 	sp.add_child(st)
-	var stats := [["انتصارات", "128"], ["مباريات", "210"], ["نسبة الفوز", "61%"], ["أفضل لاعب", "34"]]
+	var stats := [["انتصارات", str(Player.wins)], ["مباريات", str(Player.matches)],
+		["نسبة الفوز", str(Player.best_win_pct) + "%"], ["أفضل لاعب", str(Player.best_player)]]
 	var sy := 44.0
 	for s in stats:
 		var k := UIW.lbl(String(s[0]), UIT.SMALL, UIT.GREY, HORIZONTAL_ALIGNMENT_RIGHT)
@@ -130,3 +131,14 @@ func _not_built() -> void:
 	dev_notice("")
 
 
+static func _num(v: int) -> String:
+	## 2450 -> "2,450"
+	var t := str(absi(v))
+	var out := ""
+	var c := 0
+	for i in range(t.length() - 1, -1, -1):
+		out = t[i] + out
+		c += 1
+		if c % 3 == 0 and i > 0:
+			out = "," + out
+	return ("-" if v < 0 else "") + out
