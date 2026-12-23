@@ -9,6 +9,7 @@ var touch_fire: bool = false
 var touch_dash: bool = false
 var touch_up: bool = false
 var touch_down: bool = false
+var touch_special: bool = false
 var sensitivity: float = 0.55 # settings slider 0.3..2.5
 
 func set_sensitivity(v: float) -> void:
@@ -63,6 +64,7 @@ func release_all() -> void:
 	touch_dash = false
 	touch_up = false
 	touch_down = false
+	touch_special = false
 
 func _update_move(idx: int) -> void:
 	var f: Dictionary = fingers.get(idx, {})
@@ -97,6 +99,8 @@ func make_frame(tick: int) -> InputFrame:
 	if touch_down: f.move_y -= 127
 	if (Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and fingers.is_empty()) or touch_fire:
 		f.buttons |= InputFrame.BTN_FIRE
+	if touch_special:
+		f.buttons |= InputFrame.BTN_SPECIAL
 	if Input.is_key_pressed(KEY_SHIFT) or touch_dash:
 		f.buttons |= InputFrame.BTN_DASH
 	if (Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and fingers.is_empty()) or hover_toggle:

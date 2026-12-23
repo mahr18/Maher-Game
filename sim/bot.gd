@@ -42,6 +42,9 @@ func make_frame(world: SimWorld, self_id: int) -> InputFrame:
 		# 1.25s reaction delay, short bursts only: easy for a beginner.
 		if best < 12.0 and _seen_ticks > 75 and (_ticks % 90) < 25:
 			f.buttons |= InputFrame.BTN_FIRE
+		# push an enemy that has closed right in, when it is ready
+		if best < 5.0 and me.special_cooldown <= 0:
+			f.buttons |= InputFrame.BTN_SPECIAL
 	else:
 		_seen_ticks = 0
 		_wp_ticks -= 1

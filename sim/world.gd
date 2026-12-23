@@ -13,12 +13,15 @@ class Entity:
 	var alive: bool = true
 	var respawn_ticks: int = 0
 	var fire_cooldown: int = 0
+	var special_cooldown: int = 0
+	var special_ticks: int = 0
 	var eliminations: int = 0
 	var deaths: int = 0
 
 var tick: int = 0
 var entities: Array = []
 var projectiles: Array = [] # {pos,vel,owner,team,life}
+var pulses: Array = [] # {pos,team,tick} - view reads and clears this
 var match_ticks: int = 0
 var match_over: bool = false
 var winner: int = -2 # -2 running, -1 draw, 0 flies, 1 mosquitoes
@@ -115,6 +118,12 @@ func step(inputs: Dictionary) -> void:
 		_apply_hard_bounds(e) # LAST: walls are solid, never exit room
 		if e.fire_cooldown > 0:
 			e.fire_cooldown -= 1
+		if e.special_cooldown > 0:
+			e.special_cooldown -= 1
+		if e.special_ticks > 0:
+			e.special_ticks -= 1
+		if (f.buttons & InputFrame.BTN_SPECIAL) and e.alive and e.special_cooldown <= 0:
+			_fire_special(e)
 		if (f.buttons & InputFrame.BTN_FIRE) and e.fire_cooldown <= 0:
 			e.fire_cooldown = SimConfig.BUBBLE_COOLDOWN_TICKS
 			projectiles.append({
@@ -124,6 +133,25 @@ func step(inputs: Dictionary) -> void:
 				"life": SimConfig.BUBBLE_RANGE / SimConfig.BUBBLE_SPEED})
 	_step_projectiles()
 	_check_match_end()
+
+func _fire_special(e: Entity) -> void:
+	## Push pulse: shoves nearby enemies away from the player. No damage, never
+	## allies, never through a wall (the normal obstacle and wall passes run
+	## right after this and clamp them back inside).
+	e.special_cooldown = SimConfig.SPECIAL_COOLDOWN_TICKS
+	e.special_ticks = SimConfig.SPECIAL_TICKS
+	pulses.append({"pos": e.pos, "team": e.team, "tick": tick})
+	for other in entities:
+		if other.id == e.id or other.team == e.team or not other.alive:
+			continue
+		var d: Vector3 = other.pos - e.pos
+		var dist: float = d.length()
+		if dist > SimConfig.SPECIAL_RADIUS:
+			continue
+		var dir: Vector3 = d / maxf(dist, 0.001)
+		var falloff: float = 1.0 - (dist / SimConfig.SPECIAL_RADIUS) * 0.5
+		other.vel += dir * SimConfig.SPECIAL_PUSH * falloff
+
 
 func _apply_hard_bounds(e: Entity) -> void:
 	# Solid walls/floor/ceiling: clamp position AND cancel outward velocity,

@@ -4,6 +4,7 @@ extends RefCounted
 const BTN_FIRE := 1
 const BTN_DASH := 2
 const BTN_HOVER := 4
+const BTN_SPECIAL := 8
 var move_x: int = 0 # -127..127 strafe
 var move_y: int = 0 # -127..127 vertical
 var move_z: int = 0 # -127..127 forward
@@ -18,7 +19,7 @@ func sanitize() -> InputFrame:
 	move_z = clampi(move_z, -127, 127)
 	yaw_q = ((yaw_q % 65536) + 65536) % 65536
 	pitch_q = clampi(pitch_q, -16254, 16254)
-	buttons = buttons & (BTN_FIRE | BTN_DASH | BTN_HOVER)
+	buttons = buttons & (BTN_FIRE | BTN_DASH | BTN_HOVER | BTN_SPECIAL)
 	return self
 
 func yaw_rad() -> float:

@@ -166,7 +166,7 @@ func _build() -> void:
 	dash.add_child(dg2)
 
 	special_btn = _round_button("SPECIAL", "خاصة", 116.0, Color(0.24, 0.12, 0.44), UIT.PURPLE,
-		func(_down: bool) -> void: _special_note())
+		func(down: bool) -> void: _touch("SPECIAL", down))
 	special_btn.position = Vector2(1450, 720)
 	add_child(special_btn)
 	var spg := UIW.glyph("star", 40, Color(0.95, 0.85, 1.0))
@@ -256,11 +256,11 @@ func _touch(label: String, down: bool) -> void:
 		"DASH": app.local.touch_dash = down
 		"UP": app.local.touch_up = down
 		"DOWN": app.local.touch_down = down
+		"SPECIAL": app.local.touch_special = down
 
 
 func _special_note() -> void:
-	if app != null and app.hud_note != null:
-		app.hud_note.text = "القدرة الخاصة قيد التطوير"
+	pass # replaced by the real ability; kept so old callers do not break
 
 
 func _pause() -> void:
@@ -294,6 +294,10 @@ func update_from(world, player_id: int, local) -> void:
 	# fire cooldown on slot 1
 	var cd: float = clampf(float(me.fire_cooldown) / float(SimConfig.BUBBLE_COOLDOWN_TICKS), 0.0, 1.0)
 	cd_fill.size.y = 80.0 * cd
+	if special_btn != null:
+		# dim the button while the push pulse is on cooldown
+		var ready: bool = int(me.special_cooldown) <= 0
+		special_btn.modulate = Color(1, 1, 1, 1) if ready else Color(0.65, 0.65, 0.7, 1)
 	minimap.queue_redraw()
 
 

@@ -17,6 +17,12 @@ const BUBBLE_SPEED := 38.0
 const BUBBLE_RANGE := 55.0
 const BUBBLE_COOLDOWN_TICKS := 17
 const SOFT_MARGIN := 3.0
+# Special ability: a push pulse around the player. Values are the owner's
+# starting point and stay tunable after playtesting.
+const SPECIAL_RADIUS := 9.0
+const SPECIAL_TICKS := 24          # 0.4 s at 60 Hz
+const SPECIAL_COOLDOWN_TICKS := 1200  # 20 s
+const SPECIAL_PUSH := 26.0         # impulse added to nearby enemies
 # Match loop (3v3 local): first team to target, or higher score at time limit.
 const MATCH_TARGET_SCORE := 8
 const MATCH_TIME_TICKS := 180 * 60 # 3 minutes at 60 Hz
