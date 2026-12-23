@@ -225,6 +225,7 @@ func _round_button(_tag: String, label_text: String, px: float, fill: Color, rim
 		on_press: Callable) -> Button:
 	var b := Button.new()
 	b.text = ""
+	b.set_meta("no_sfx", true) # the shot/sting sound is the feedback, not a click
 	b.custom_minimum_size = Vector2(px, px)
 	b.size = Vector2(px, px)
 	b.focus_mode = Control.FOCUS_NONE

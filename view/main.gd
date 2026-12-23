@@ -20,9 +20,11 @@ var playing: bool = false
 var paused: bool = false
 var match_ticks: int = 0
 var buzz_players: Array = []
-var fire_player: AudioStreamPlayer
-var hit_player: AudioStreamPlayer
 var prev_proj_count: int = 0
+var _hitstop: int = 0            # frames of hit-stop left (view only)
+var _target_ring: MeshInstance3D
+var _hitmark_pool: Array = []
+var _float_labels: Array = []
 var force_touch_ui: bool = false # tests / touch devices
 var lobby_cam_t: float = 0.0
 
@@ -295,6 +297,52 @@ func _build_bubble_blaster(team: int) -> Node3D:
 	gun.add_child(grip)
 	return gun
 
+func _hit_marker(pos: Vector3) -> void:
+	# a small white ring on the target at the point of contact
+	var node: MeshInstance3D = null
+	for item in _hitmark_pool:
+		if float(item["t"]) >= 1.0:
+			node = item["node"]
+			item["t"] = 0.0
+			break
+	if node == null:
+		if _hitmark_pool.size() >= 6:
+			return
+		node = MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = 0.09
+		tm.outer_radius = 0.15
+		tm.rings = 16
+		tm.ring_segments = 5
+		node.mesh = tm
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color = Color(1, 1, 1, 0.95)
+		node.material_override = m
+		add_child(node)
+		_hitmark_pool.append({"node": node, "t": 0.0})
+	node.global_position = pos
+	node.visible = true
+
+
+func _float_number(pos: Vector3, amount: float) -> void:
+	# crits and big hits only; the label carries the number the sim actually took
+	var lbl := Label3D.new()
+	lbl.text = str(int(round(amount)))
+	lbl.font_size = 110
+	lbl.pixel_size = 0.0055
+	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	lbl.no_depth_test = true
+	lbl.outline_size = 20
+	lbl.outline_modulate = Color(0.03, 0.05, 0.14, 1.0)
+	lbl.modulate = Color(1.0, 0.82, 0.24, 1.0)
+	var at: Vector3 = pos + Vector3(0, 0.85, 0)
+	lbl.global_position = at
+	add_child(lbl)
+	_float_labels.append({"node": lbl, "t": 0.0, "origin": at})
+
+
 func _spawn_hit_burst(pos: Vector3, team: int) -> void:
 	if vfx_density <= 0.01:
 		return
@@ -384,6 +432,53 @@ func _update_pulse_bubbles(delta: float) -> void:
 		node.visible = t < 1.0
 
 
+func _update_feedback(delta: float) -> void:
+	for item in _hitmark_pool:
+		if float(item["t"]) >= 1.0:
+			continue
+		item["t"] = minf(1.0, float(item["t"]) + delta / 0.22)
+		var n: MeshInstance3D = item["node"]
+		n.scale = Vector3.ONE * lerpf(0.8, 2.2, float(item["t"]))
+		var mm := n.material_override as StandardMaterial3D
+		var cc := mm.albedo_color
+		cc.a = 0.95 * (1.0 - float(item["t"]))
+		mm.albedo_color = cc
+		n.visible = float(item["t"]) < 1.0
+	for item in _float_labels:
+		if float(item["t"]) >= 1.0:
+			continue
+		item["t"] = minf(1.0, float(item["t"]) + delta / 0.85)
+		var l: Label3D = item["node"]
+		l.global_position = item["origin"] + Vector3(0, 0.55 * float(item["t"]), 0)
+		var col := l.modulate
+		col.a = 1.0 - float(item["t"]) * float(item["t"])
+		l.modulate = col
+		if float(item["t"]) >= 1.0:
+			l.queue_free()
+
+
+func _update_target_ring() -> void:
+	if _target_ring == null:
+		return
+	var best = null
+	var best_d := 34.0
+	var fwd: Vector3 = -camera.global_transform.basis.z
+	for e in world.entities:
+		if not e.alive or e.team == player_team:
+			continue
+		var d: float = e.pos.distance_to(camera.global_position)
+		if d > best_d:
+			continue
+		var dir: Vector3 = (e.pos - camera.global_position).normalized()
+		if fwd.dot(dir) < 0.93:
+			continue
+		best = e
+		best_d = d
+	_target_ring.visible = best != null and playing
+	if best != null:
+		_target_ring.global_position = best.pos - Vector3(0, 0.62, 0)
+
+
 func _update_bursts(delta: float) -> void:
 	for item in burst_pool:
 		if item.t >= 1.0:
@@ -442,29 +537,34 @@ func _build_room() -> void:
 # ---------- procedural audio: team buzz + fire (view only) ----------
 
 func _build_audio() -> void:
-	var files := ["res://assets/audio/buzz_fly.wav", "res://assets/audio/buzz_mosquito.wav"]
+	# One 3D loop per entity. The pack is pre-levelled, so the buzz plays at 0 dB.
+	var loops := ["buzz_fly", "buzz_mosquito"]
 	for i in world.entities.size():
 		var team_of_i: int = world.entities[i].team
 		var pl := AudioStreamPlayer3D.new()
-		if ResourceLoader.exists(files[team_of_i]):
-			var stream: AudioStreamWAV = load(files[team_of_i])
-			stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-			stream.loop_end = stream.data.size() / 2
+		var stream = Sfx.loop_stream(loops[team_of_i])
+		if stream != null:
 			pl.stream = stream
-		pl.volume_db = -46.0 if team_of_i == 0 else -43.0 # very quiet buzz
+		pl.volume_db = 0.0
 		pl.max_distance = 24.0
+		pl.unit_size = 1.0
 		add_child(pl)
 		buzz_players.append(pl)
-	fire_player = AudioStreamPlayer.new()
-	if ResourceLoader.exists("res://assets/audio/fire_bubble.wav"):
-		fire_player.stream = load("res://assets/audio/fire_bubble.wav")
-	fire_player.volume_db = -22.0
-	add_child(fire_player)
-	hit_player = AudioStreamPlayer.new()
-	if ResourceLoader.exists("res://assets/audio/hit_pop.wav"):
-		hit_player.stream = load("res://assets/audio/hit_pop.wav")
-	hit_player.volume_db = -20.0
-	add_child(hit_player)
+	_target_ring = MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.60
+	tm.outer_radius = 0.70
+	tm.rings = 32
+	tm.ring_segments = 6
+	_target_ring.mesh = tm
+	var tmat := StandardMaterial3D.new()
+	tmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	tmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	tmat.albedo_color = Color(1.0, 0.77, 0.18, 0.72)
+	_target_ring.material_override = tmat
+	_target_ring.visible = false
+	add_child(_target_ring)
+	print("[AUDIO] ", Sfx.limiter_report())
 
 func _update_audio() -> void:
 	for i in mini(world.entities.size(), buzz_players.size()):
@@ -476,8 +576,11 @@ func _update_audio() -> void:
 			pl.play()
 		elif (not playing or not e.alive) and pl.playing:
 			pl.stop()
-	if playing and world.projectiles.size() > prev_proj_count and fire_player.stream:
-		fire_player.play()
+	if playing and world.projectiles.size() > prev_proj_count:
+		var fresh: int = world.projectiles.size() - prev_proj_count
+		for k in mini(fresh, 3):
+			var pr: Dictionary = world.projectiles[world.projectiles.size() - 1 - k]
+			Sfx.shot(pr["pos"])
 	prev_proj_count = world.projectiles.size()
 
 # ---------- settings (persisted) ----------
@@ -491,6 +594,7 @@ func _update_bodies(delta: float) -> void:
 		# Fire recoil + hit feedback (view only; sim untouched).
 		if playing and e.fire_cooldown > int(b.prev_cd):
 			b.recoil = 1.0
+			Sfx.swing(e.team, e.pos)
 		b.prev_cd = e.fire_cooldown
 		b.recoil = maxf(0.0, float(b.recoil) - delta * 7.0)
 		var gun: Node3D = b.weapon
@@ -498,10 +602,20 @@ func _update_bodies(delta: float) -> void:
 			-0.55 + float(b.recoil) * 0.14)
 		gun.rotation.x = -float(b.recoil) * 0.20
 		if playing and e.health < float(b.prev_health) - 0.1:
+			var dmg: float = float(b.prev_health) - e.health
+			var crit: bool = bool(e.last_crit)
 			b.hit_flash = 1.0
 			_spawn_hit_burst(e.pos, e.team)
-			if hit_player and hit_player.stream and not hit_player.playing:
-				hit_player.play()
+			# positional: the impact comes from the body, not from the camera
+			Sfx.hit(crit, crit, e.pos)
+			Sfx.hurt(e.team, e.pos)
+			_hit_marker(e.pos)
+			if crit:
+				_float_number(e.pos, dmg)
+			if int(e.last_hitter) == player_id:
+				_hitstop = 4 if crit else 3   # landed hits only
+			if not e.alive:
+				Sfx.death(e.pos)
 		b.prev_health = e.health
 		b.hit_flash = maxf(0.0, float(b.hit_flash) - delta * 6.0)
 		# Hover bob + banking from yaw rate & lateral velocity (damped spring).
@@ -776,7 +890,10 @@ func _process(delta: float) -> void:
 	if playing and not paused:
 		accumulator += delta
 		var steps := 0
-		while accumulator >= SimConfig.DT and steps < 4: # excess dropped, no spiral
+		if _hitstop > 0:
+			_hitstop -= 1
+			accumulator = 0.0
+		while _hitstop == 0 and accumulator >= SimConfig.DT and steps < 4: # excess dropped, no spiral
 			_aim_assist()
 			var inputs := {}
 			for e in world.entities:
@@ -793,12 +910,13 @@ func _process(delta: float) -> void:
 	_update_bodies(delta)
 	_update_projectiles()
 	_update_bursts(delta)
+	_update_feedback(delta)
+	_update_target_ring()
 	if world != null and not world.pulses.is_empty():
 		for pu in world.pulses:
 			_spawn_pulse_bubbles(pu["pos"], int(pu["team"]))
-			if hit_player != null:
-				hit_player.pitch_scale = 0.55
-				hit_player.play()
+			Sfx.impact("hit_heavy", pu["pos"])
+			Sfx.swing(0 if int(pu["team"]) == 0 else 1, pu["pos"], true)
 		world.pulses.clear()
 	_update_pulse_bubbles(delta)
 	_update_audio()

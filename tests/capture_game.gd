@@ -8,8 +8,8 @@ func _init() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			_out = a.trim_prefix("--out=")
-	_game = (load("res://view/main.tscn") as PackedScene).instantiate()
-	get_root().add_child(_game)
+	# the main scene is loaded on the first frame, after the autoloads exist
+
 
 func _save(name: String) -> void:
 	var img := get_root().get_texture().get_image()
@@ -18,10 +18,14 @@ func _save(name: String) -> void:
 
 func _process(_delta: float) -> bool:
 	_frame += 1
-	if _frame == 90:
+	if _frame == 1:
+		_game = (load("res://view/main.tscn") as PackedScene).instantiate()
+		get_root().add_child(_game)
+		return false
+	if _frame == 20:
 		_save("after-09-lobby.png")
-		_game._start_game()
-	elif _frame == 300:
+		_game.start_match()
+	elif _frame == 110:
 		_save("after-10-match.png")
 		print("PERF draw_calls=", Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 			" objects=", Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),

@@ -97,7 +97,7 @@ func _init() -> void:
 	bad.buttons = 255
 	bad.sanitize()
 	check("input_clamped", bad.move_x == 127 and bad.pitch_q == 16254
-		and bad.buttons == 7)
+		and bad.buttons == 15) # mask is FIRE|DASH|HOVER|SPECIAL = 1|2|4|8
 	# Floating joystick reaches the same quantized movement as keyboard/bots.
 	var touch := LocalInput.new()
 	touch.touch_move = Vector2(0.5, -0.75)

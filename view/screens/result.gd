@@ -19,6 +19,7 @@ func _build() -> void:
 func on_show(a: Dictionary) -> void:
 	won = bool(a.get("won", true))
 	_build_for_outcome()
+	Sfx.ui("ui_victory" if won else "ui_defeat")
 
 
 func _build_for_outcome() -> void:

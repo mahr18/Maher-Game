@@ -128,10 +128,17 @@ func _arm_guard() -> void:
 	if not is_inside_tree():
 		return
 	for b in _all_buttons(self):
+		# every button clicks; the HUD's gameplay pads opt out (they have their own sound)
+		if not b.has_meta("no_sfx") and not b.pressed.is_connected(_on_press_sound):
+			b.pressed.connect(_on_press_sound)
 		if b.has_meta("guard_off"):
 			continue
 		if not b.pressed.is_connected(_on_guard_press):
 			b.pressed.connect(_on_guard_press.bind(b))
+
+
+func _on_press_sound() -> void:
+	Sfx.ui("ui_button")
 
 
 func _all_buttons(n: Node) -> Array:

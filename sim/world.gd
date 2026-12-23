@@ -17,6 +17,11 @@ class Entity:
 	var special_ticks: int = 0
 	var eliminations: int = 0
 	var deaths: int = 0
+	# last hit landed on this entity, for the view's feedback layer
+	var last_damage: float = 0.0
+	var last_crit: bool = false
+	var last_hitter: int = -1
+	var last_hit_tick: int = -1
 
 var tick: int = 0
 var entities: Array = []
@@ -129,7 +134,7 @@ func step(inputs: Dictionary) -> void:
 			projectiles.append({
 				"pos": e.pos + aim_dir(e.yaw, e.pitch) * 1.0,
 				"vel": aim_dir(e.yaw, e.pitch) * SimConfig.BUBBLE_SPEED,
-				"owner": e.id, "team": e.team,
+				"owner": e.id, "team": e.team, "dist": 0.0,
 				"life": SimConfig.BUBBLE_RANGE / SimConfig.BUBBLE_SPEED})
 	_step_projectiles()
 	_check_match_end()
@@ -213,6 +218,7 @@ func _step_projectiles() -> void:
 	for p in projectiles:
 		p.pos += p.vel * SimConfig.DT
 		p.life -= SimConfig.DT
+		p["dist"] = float(p.get("dist", 0.0)) + p.vel.length() * SimConfig.DT
 		var h := SimConfig.ROOM_HALF
 		var dead: bool = p.life <= 0.0 or absf(p.pos.x) > h.x or absf(p.pos.y) > h.y or absf(p.pos.z) > h.z
 		if not dead: # cover blocks bubbles: hiding actually works
@@ -226,7 +232,13 @@ func _step_projectiles() -> void:
 		if not dead:
 			for e in entities:
 				if e.alive and e.team != p.team and e.pos.distance_to(p.pos) < 0.9:
-					e.health -= SimConfig.BUBBLE_DAMAGE
+					var crit: bool = float(p.get("dist", 0.0)) >= SimConfig.CRIT_DISTANCE
+					var dmg: float = SimConfig.BUBBLE_DAMAGE * (SimConfig.CRIT_MULT if crit else 1.0)
+					e.health -= dmg
+					e.last_damage = dmg
+					e.last_crit = crit
+					e.last_hitter = p.owner
+					e.last_hit_tick = tick
 					dead = true
 					if e.health <= 0.0:
 						e.alive = false

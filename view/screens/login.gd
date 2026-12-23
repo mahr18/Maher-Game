@@ -129,7 +129,7 @@ func _build() -> void:
 		AudioServer.set_bus_mute(0, not AudioServer.is_bus_mute(0)), "panel")
 	snd.position = Vector2(1600 - 160, 796)
 	add_child(snd)
-	var ver := UIW.lbl("v1.0.0", UIT.SMALL, UIT.GREY, HORIZONTAL_ALIGNMENT_LEFT)
+	var ver := UIW.lbl("v0.6.0-playtest", UIT.SMALL, UIT.GREY, HORIZONTAL_ALIGNMENT_LEFT)
 	ver.position = Vector2(1600 - 310, 810)
 	ver.size = Vector2(80, 24)
 	add_child(ver)

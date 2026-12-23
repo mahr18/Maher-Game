@@ -16,6 +16,10 @@ const BUBBLE_DAMAGE := 18.0
 const BUBBLE_SPEED := 38.0
 const BUBBLE_RANGE := 55.0
 const BUBBLE_COOLDOWN_TICKS := 17
+## A bubble that has flown this far before it lands crits. Deterministic on
+## purpose: the sim has no RNG and its state hash must not start depending on one.
+const CRIT_DISTANCE := 9.0
+const CRIT_MULT := 1.6
 const SOFT_MARGIN := 3.0
 # Special ability: a push pulse around the player. Values are the owner's
 # starting point and stay tunable after playtesting.

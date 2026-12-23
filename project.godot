@@ -19,8 +19,12 @@ boot_splash/minimum_display_time=900
 boot_splash/show_image=true
 boot_splash/use_filter=true
 run/main_scene="res://view/main.tscn"
-config/version="0.5.0"
+config/version="0.6.0"
 config/features=PackedStringArray("4.8")
+
+[autoload]
+
+Sfx="*res://view/sfx.gd"
 
 [display]
 
