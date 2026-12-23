@@ -15,3 +15,8 @@ speaker, and check the balance on the phone rather than on headphones. For the h
 reference that pairs with our six-layer model uses two recorded layers per hit, one tuned element
 and one texture element, with a reverb and a volume curve drawing the decay. If our pack's impacts
 sound thin on the phone, that is the shape of the fix.
+
+## Crits: approved, keep and build on
+He approved the crit system in build 2 and wants it kept and developed further later. It is not a
+placeholder and it is not to be stripped out. Current rule: a bubble that has flown 9 units or more
+before it lands does 1.6x, deterministic, no RNG (sim/config.gd CRIT_DISTANCE / CRIT_MULT).

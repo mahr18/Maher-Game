@@ -92,6 +92,31 @@ func _layout() -> void:
 	var s: float = minf(safe.size.x / UIT.SCREEN.x, safe.size.y / UIT.SCREEN.y)
 	stage.scale = Vector2(s, s)
 	stage.position = safe.position + (safe.size - UIT.SCREEN * s) * 0.5
+	_fit_backdrops()
+
+
+func _fit_backdrops() -> void:
+	## A 16:9 stage letterboxes on a tall phone. Every screen's own backdrop is
+	## stretched past the stage so it paints the whole viewport instead of leaving
+	## flat navy bands above and below. Same scale, same origin, so the honeycomb
+	## runs continuously across the seam.
+	var vp: Vector2 = get_viewport_rect().size
+	var s: float = stage.scale.x
+	if s <= 0.0:
+		return
+	var inv := 1.0 / s
+	var origin := -stage.position * inv
+	var full := vp * inv
+	for key in screens:
+		var scr = screens[key]
+		if scr == null:
+			continue
+		var b = scr.get("backdrop")
+		if b is Control:
+			var bc := b as Control
+			bc.set_anchors_preset(Control.PRESET_TOP_LEFT)
+			bc.position = origin
+			bc.size = full
 
 
 func go(name: String, args: Dictionary = {}, remember: bool = true) -> UIScreen:
@@ -114,6 +139,7 @@ func go(name: String, args: Dictionary = {}, remember: bool = true) -> UIScreen:
 	# the match HUD and the pause overlay sit on top of the live 3D scene,
 	# so the router's opaque background must step out of the way for them
 	fill.visible = not (name == "hud" or name == "pause")
+	_fit_backdrops()
 	current = s
 	current_name = name
 	s.visible = true

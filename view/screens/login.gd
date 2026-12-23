@@ -93,35 +93,10 @@ func _build() -> void:
 	gl.position = Vector2(26, 18)
 	guest.add_child(gl)
 
-	var dev := UIW.lbl("فيسبوك وقوقل: قيد التطوير", UIT.SMALL, Color(1, 0.85, 0.55),
-		HORIZONTAL_ALIGNMENT_CENTER)
-	dev.position = Vector2(0, 382)
-	dev.size = Vector2(400, 24)
-	card.add_child(dev)
-	var terms := UIW.lbl("الشروط والخصوصية", UIT.SMALL, UIT.GREY, HORIZONTAL_ALIGNMENT_CENTER)
-	terms.position = Vector2(0, 410)
-	terms.size = Vector2(400, 24)
-	card.add_child(terms)
+	# nothing under the buttons until there is real legal copy to put there
 
-	# bottom bar: server, version, globe, sound
-	var server := Panel.new()
-	server.position = Vector2(40, 800)
-	server.size = Vector2(210, 46)
-	server.add_theme_stylebox_override("panel",
-		UIT.box(Color(0.03, 0.06, 0.16, 0.9), 23, 2, Color(0.3, 0.7, 0.9, 0.5)))
-	server.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(server)
-	var dot := Panel.new()
-	dot.position = Vector2(16, 18)
-	dot.size = Vector2(12, 12)
-	dot.add_theme_stylebox_override("panel", UIT.box(UIT.GREEN, 6))
-	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	server.add_child(dot)
-	var sl := UIW.lbl("الخادم: أوروبا", UIT.SMALL, UIT.WHITE, HORIZONTAL_ALIGNMENT_LEFT)
-	sl.position = Vector2(38, 12)
-	sl.size = Vector2(160, 24)
-	server.add_child(sl)
-
+	# bottom bar: version, globe, sound. No server pill: there is no server yet,
+	# and a green dot would claim a connection the game cannot have.
 	var globe := UIW.icon_button("globe", 52.0, func() -> void: _show_note("تغيير الخادم قيد التطوير."), "panel")
 	globe.position = Vector2(1600 - 230, 796)
 	add_child(globe)
@@ -129,9 +104,9 @@ func _build() -> void:
 		AudioServer.set_bus_mute(0, not AudioServer.is_bus_mute(0)), "panel")
 	snd.position = Vector2(1600 - 160, 796)
 	add_child(snd)
-	var ver := UIW.lbl("v0.6.0-playtest", UIT.SMALL, UIT.GREY, HORIZONTAL_ALIGNMENT_LEFT)
-	ver.position = Vector2(1600 - 310, 810)
-	ver.size = Vector2(80, 24)
+	var ver := UIW.lbl("v0.6.2-playtest", UIT.SMALL, UIT.GREY, HORIZONTAL_ALIGNMENT_LEFT)
+	ver.position = Vector2(1600 - 420, 810)
+	ver.size = Vector2(190, 24)
 	add_child(ver)
 
 	# honest note panel (hidden until a button needs it)

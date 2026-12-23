@@ -17,7 +17,7 @@ func _build() -> void:
 	var av := UIW.avatar("res://assets/ui/chars/avatar_fly.png", 150)
 	av.position = Vector2(145, 24)
 	lp.add_child(av)
-	var nm := UIW.title("PlayerOne", 34)
+	var nm := UIW.title(SampleData.PLAYER_NAME, 34)
 	nm.position = Vector2(0, 190)
 	nm.size = Vector2(440, 46)
 	lp.add_child(nm)

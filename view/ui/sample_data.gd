@@ -3,7 +3,7 @@ extends RefCounted
 ## The art book's own sample content, used to fill the offline shells so the
 ## screens read exactly like the mockups without pretending to be online.
 
-const PLAYER_NAME := "PlayerOne"
+const PLAYER_NAME := "لاعب جديد"
 const LEVEL := 12
 const XP := 2450
 const XP_MAX := 3000
@@ -25,7 +25,7 @@ const LEADERBOARD := [
 	{"rank": 4, "name": "NightFlyer", "score": 8120, "move": 2},
 	{"rank": 5, "name": "WingIt", "score": 7860, "move": -1},
 	{"rank": 6, "name": "BuzzKing", "score": 7690, "move": 1},
-	{"rank": 7, "name": "PlayerOne", "score": 7540, "move": 0, "me": true},
+	{"rank": 7, "name": PLAYER_NAME, "score": 7540, "move": 0, "me": true},
 ]
 
 const CLAN_MEMBERS := [
@@ -34,7 +34,7 @@ const CLAN_MEMBERS := [
 	{"name": "NightFlyer", "role": "عضو بارز", "online": true},
 	{"name": "WingIt", "role": "عضو", "online": true},
 	{"name": "BubbleBoy", "role": "عضو", "online": false},
-	{"name": "PlayerOne", "role": "عضو", "online": true},
+	{"name": PLAYER_NAME, "role": "عضو", "online": true},
 ]
 
 const MISSIONS := [

@@ -39,7 +39,7 @@ func _build() -> void:
 	st.size = Vector2(420, 34)
 	sp.add_child(st)
 
-	_field(sp, 66, "اسم الغرفة", "غرفة PlayerOne")
+	_field(sp, 66, "اسم الغرفة", "غرفة " + SampleData.PLAYER_NAME)
 	_dropdown(sp, 156, "الوضع", "معركة فريق", func() -> void: router.go("mode"))
 	_dropdown(sp, 246, "الخريطة", "غرفة النوم", func() -> void: router.go("map"))
 
@@ -120,7 +120,7 @@ func _build() -> void:
 				var av := UIW.avatar("res://assets/ui/chars/avatar_" + ("fly" if c == 0 else "mosq") + ".png", 62)
 				av.position = Vector2(12, 10)
 				slot.add_child(av)
-				var nm := UIW.lbl("PlayerOne" if c == 0 else "StingKing", UIT.LABEL, UIT.WHITE,
+				var nm := UIW.lbl(SampleData.PLAYER_NAME if c == 0 else "StingKing", UIT.LABEL, UIT.WHITE,
 					HORIZONTAL_ALIGNMENT_LEFT, true)
 				nm.position = Vector2(88, 26)
 				nm.size = Vector2(240, 30)
