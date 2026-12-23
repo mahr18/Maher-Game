@@ -1,0 +1,157 @@
+login	0	text=المتابعة بفيسبوك	conns=0	newnode
+login	1	text=المتابعة بقوقل	conns=0	state:L|تسجيل قوقل قيد التطوير. العب كضيف الآن.|(572.0, 1088.0)
+login	2	text=العب كضيف	conns=0	nav:lobby
+login	3	icon=?	conns=0	state:L|تغيير الخادم قيد التطوير.|(572.0, 1088.0)
+login	4	icon=?	conns=0	notice
+lobby	0	icon=?	conns=0	nav:profile
+lobby	1	icon=?	conns=0	nav:notifications
+lobby	2	icon=?	conns=0	nav:settings
+lobby	3	text=الأحداث	conns=0	nav:events
+lobby	4	text=المهام	conns=0	nav:missions
+lobby	5	text=المخزون	conns=0	nav:inventory
+lobby	6	text=المتجر	conns=0	nav:shop
+lobby	7	text=دعوة الفريق	conns=0	nav:friends
+lobby	8	text=الذباب	conns=0	state:T|res://assets/ui/panel_fly.png|(100.0, 642.0008)
+lobby	9	text=الناموس	conns=0	state:T|res://assets/ui/panel_fly.png|(100.0, 638.8408)
+lobby	10	text=العب	conns=0	nav:mode
+lobby	11	text=معركة فريق 4v4	conns=0	nav:mode
+lobby	12	text=إنشاء غرفة	conns=0	nav:room
+lobby	13	text=انضمام لغرفة	conns=0	nav:room
+character	0	icon=?	conns=0	nav:map
+character	1	icon=?	conns=0	notice
+character	2	icon=?	conns=0	notice
+character	3	text=اختر	conns=0	nav:search
+mode	0	icon=?	conns=0	nav:lobby
+mode	1	icon=?	conns=0	notice
+mode	2	icon=?	conns=0	notice
+mode	3	text=العب	conns=0	state:L|«العب» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+map	0	icon=?	conns=0	nav:mode
+map	1	icon=?	conns=0	notice
+map	2	icon=?	conns=0	notice
+map	3	icon=?	conns=0	notice
+map	4	icon=?	conns=0	notice
+map	5	text=معركة فريق	conns=0	nav:mode
+map	6	text=العب	conns=0	nav:character
+room	0	text=إنشاء غرفة	conns=0	newnode
+room	1	text=انضمام لغرفة	conns=0	state:B|إنشاء غرفة|false|(0.102, 0.1451, 0.3765, 0.9)
+room	2	icon=?	conns=0	nav:lobby
+room	3	text=معركة فريق	conns=0	nav:mode
+room	4	text=غرفة النوم	conns=0	nav:map
+room	5	text=2v2	conns=0	state:B|2v2|false|(0.0431, 0.2431, 0.3216, 0.85)
+room	6	text=4v4	conns=0	state:B|2v2|false|(0.102, 0.1451, 0.3765, 0.9)
+room	7	text=6v6	conns=0	state:B|4v4|false|(0.102, 0.1451, 0.3765, 0.9)
+room	8	text=انضمام	conns=0	state:L|الانضمام بكود غرفة قيد التطوير|(300.0, 1192.0)
+room	9	text=دعوة أصدقاء	conns=0	nav:friends
+search	0	text=إلغاء	conns=0	nav:map
+howto	0	icon=?	conns=0	nav:lobby
+howto	1	icon=?	conns=0	notice
+howto	2	icon=?	conns=0	state:L|إطلاق الفقاعات|(0.0, 746.0)
+howto	3	icon=?	conns=0	state:L|قفز واندفاع|(0.0, 746.0)
+howto	4	icon=?	conns=0	state:L|القدرة الخاصة|(0.0, 746.0)
+howto	5	text=ابدأ	conns=0	nav:lobby
+chest	0	text=استلم	conns=0	state:P|(660.0, 673.9178)|(0.7843, 0.5255, 0.1647, 1.0)
+chest	1	icon=?	conns=0	nav:lobby
+weapons	0	icon=?	conns=0	nav:lobby
+weapons	1	text=مجهّز	conns=0	newnode
+weapons	2	text=قيد التطوير	conns=0	newnode
+weapons	3	text=قيد التطوير	conns=0	newnode
+weapons	4	text=قيد التطوير	conns=0	newnode
+weapons	5	text=قيد التطوير	conns=0	newnode
+weapons	6	text=قريباً	conns=0	newnode
+weapons	7	text=تطوير — 250	conns=0	newnode
+inventory	0	icon=?	conns=0	nav:lobby
+inventory	1	text=السكنات	conns=0	state:L|«السكنات» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+inventory	2	text=الأسلحة	conns=0	state:B|السكنات|false|(0.102, 0.1451, 0.3765, 0.9)
+inventory	3	text=العناصر	conns=0	state:B|الأسلحة|false|(0.102, 0.1451, 0.3765, 0.9)
+inventory	4	text=قيد التطوير	conns=0	state:L|التجهيز قيد التطوير — لم يتغيّر شكل الشخصية|(60.0, 1030.0)
+inventory	5	text=قيد التطوير	conns=0	notice
+inventory	6	text=قيد التطوير	conns=0	notice
+inventory	7	text=قيد التطوير	conns=0	notice
+inventory	8	text=قيد التطوير	conns=0	notice
+inventory	9	text=قفل	conns=0	state:L|«قفل» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+inventory	10	text=تجهيز السكن	conns=0	state:L|«تجهيز السكن» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+shop	0	icon=?	conns=0	nav:lobby
+shop	1	text=السكنات	conns=0	state:L|«السكنات» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+shop	2	text=الأسلحة	conns=0	state:B|السكنات|false|(0.102, 0.1451, 0.3765, 0.9)
+shop	3	text=الفقاعات	conns=0	state:B|الأسلحة|false|(0.102, 0.1451, 0.3765, 0.9)
+shop	4	text=العملات	conns=0	state:B|الفقاعات|false|(0.102, 0.1451, 0.3765, 0.9)
+shop	5	text=الجواهر	conns=0	state:B|العملات|false|(0.102, 0.1451, 0.3765, 0.9)
+shop	6	text=قيد التطوير	conns=0	state:L|الشراء قيد التطوير — لم تُخصم أي عملات|(60.0, 1150.0)
+shop	7	text=قيد التطوير	conns=0	notice
+shop	8	text=قيد التطوير	conns=0	notice
+shop	9	text=قيد التطوير	conns=0	notice
+shop	10	text=قيد التطوير	conns=0	notice
+shop	11	text=قيد التطوير	conns=0	notice
+shop	12	text=قيد التطوير	conns=0	notice
+pass	0	icon=?	conns=0	nav:lobby
+pass	1	text=ترقية للمميز	conns=0	state:L|الترقية قيد التطوير — لم تُخصم جواهر|(400.0, 1188.0)
+pass	2	text=شراء مرحلة	conns=0	state:L|«شراء مرحلة» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+missions	0	icon=?	conns=0	nav:lobby
+missions	1	text=اذهب	conns=0	state:L|استلام المكافآت قيد التطوير — لم تُضف عملات|(760.0, 1098.0)
+missions	2	text=اذهب	conns=0	notice
+missions	3	text=استلم	conns=0	state:L|«استلم» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+missions	4	text=ادعُ	conns=0	state:L|«ادعُ» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+missions	5	text=استلم	conns=0	state:L|«استلم» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+events	0	icon=?	conns=0	nav:lobby
+events	1	text=العب	conns=0	nav:mode
+events	2	text=استلم	conns=0	state:L|مكافآت الأحداث قيد التطوير — لم تُضف عملات|(400.0, 1160.0)
+events	3	text=اذهب	conns=0	state:L|«اذهب» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+events	4	text=حارب	conns=0	state:L|«حارب» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+notifications	0	icon=?	conns=0	nav:lobby
+notifications	1	text=تحديد الكل كمقروء	conns=0	state:L|الإجراء يحتاج خادماً — قيد التطوير|(400.0, 1156.0)
+notifications	2	text=اقبل	conns=0	state:L|«اقبل» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+notifications	3	text=انضم	conns=0	state:L|«انضم» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+notifications	4	text=استلم	conns=0	state:L|«استلم» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+notifications	5	text=اذهب	conns=0	state:L|«اذهب» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+notifications	6	text=حارب	conns=0	state:L|«حارب» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+friends	0	icon=?	conns=0	nav:lobby
+friends	1	text=المتصلون	conns=0	state:L|«المتصلون» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+friends	2	text=الكل	conns=0	state:B|المتصلون|false|(0.102, 0.1451, 0.3765, 0.9)
+friends	3	text=الطلبات (3)	conns=0	state:B|الكل|false|(0.102, 0.1451, 0.3765, 0.9)
+friends	4	text=المحجوبون	conns=0	state:B|الطلبات (3)|false|(0.102, 0.1451, 0.3765, 0.9)
+friends	5	text=أضف	conns=0	state:L|الأصدقاء عبر الإنترنت قيد التطوير — لا يوجد إرسال حقيقي|(400.0, 1156
+friends	6	text=ادعُ	conns=0	state:L|«ادعُ» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+friends	7	text=انضم	conns=0	state:L|«انضم» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+friends	8	text=ادعُ	conns=0	state:L|«ادعُ» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+friends	9	text=انضم	conns=0	state:L|«انضم» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+friends	10	text=ادعُ	conns=0	state:L|«ادعُ» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+friends	11	text=انضم	conns=0	state:L|«انضم» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+friends	12	text=ادعُ	conns=0	state:L|«ادعُ» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+friends	13	text=انضم	conns=0	state:L|«انضم» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+friends	14	text=نسخ	conns=0	state:L|«نسخ» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+clan	0	icon=?	conns=0	nav:lobby
+clan	1	text=حارب	conns=0	state:L|هذا الجزء يحتاج خادماً — قيد التطوير|(400.0, 1156.0)
+clan	2	text=تبرّع	conns=0	state:L|«تبرّع» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+clan	3	text=متجر الكلان	conns=0	state:L|«متجر الكلان» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+clan	4	icon=?	conns=0	state:L|هذه الميزة قيد التطوير — تحتاج خادماً|(456.0, 1148.0)
+leaderboard	0	icon=?	conns=0	nav:lobby
+leaderboard	1	text=العالمي	conns=0	state:L|«العالمي» قيد التطوير — يحتاج خادماً|(456.0, 1148.0)
+leaderboard	2	text=الأصدقاء	conns=0	state:B|العالمي|false|(0.102, 0.1451, 0.3765, 0.9)
+leaderboard	3	text=الكلان	conns=0	state:B|الأصدقاء|false|(0.102, 0.1451, 0.3765, 0.9)
+profile	0	icon=?	conns=0	nav:lobby
+profile	1	text=تعديل الاسم	conns=0	newnode
+profile	2	text=تغيير الصورة	conns=0	newnode
+settings	0	icon=?	conns=0	nav:lobby
+settings	1	text=الجرافيكس	conns=0	notice
+settings	2	text=الصوت	conns=0	newnode
+settings	3	text=التحكم	conns=0	newnode
+settings	4	text=اللغة	conns=0	state:B|التحكم|false|(0.102, 0.1451, 0.3765, 0.9)
+settings	5	text=الحساب	conns=0	newnode
+settings	6	text=حول	conns=0	newnode
+settings	7	icon=?	conns=0	nav:lobby
+result	0	text=العب مرة أخرى	conns=0	nav:search
+result	1	text=اللوبي	conns=0	nav:lobby
+result	2	icon=?	conns=0	newnode
+hud	0	icon=?	conns=0	nav:pause
+hud	1	text=الإعدادات	conns=0	nav:settings
+hud	2	text=الصوت	conns=0	newnode
+hud	3	text=التحكم	conns=0	newnode
+hud	4	text=اللغة	conns=0	state:B|التحكم|false|(0.102, 0.1451, 0.3765, 0.9)
+hud	5	text=الحساب	conns=0	newnode
+hud	6	text=حول	conns=0	newnode
+pause	0	text=استئناف	conns=0	nav:hud
+pause	1	text=الإعدادات	conns=0	nav:settings
+pause	2	text=التحكم	conns=0	nav:howto
+pause	3	text=ترك المباراة	conns=0	nav:lobby
+pause	4	icon=?	conns=0	state:P|(700.0, 1026.0)|(0.3, 0.33, 0.42, 1.0)
+pause	5	icon=?	conns=0	state:P|(940.0, 1026.0)|(0.3, 0.33, 0.42, 1.0)
