@@ -152,6 +152,12 @@ func _build_insect(team: int) -> Dictionary:
 		model.rotation.y = PI # glTF faces +Z, sim forward is -Z
 		model.scale = Vector3.ONE * (0.80 if USE_V2_TRIAL else 0.92) # sim hitbox unchanged
 		root.add_child(model)
+		# baked body mesh: softer underside and faint banding, painted into the
+		# vertex colours so the face materials stay exactly as imported
+		var baked := "res://assets/characters_v2_trial/%s_body_shaded.res" % ("fly" if team == 0 else "mosquito")
+		if USE_V2_TRIAL and ResourceLoader.exists(baked):
+			for mi in model.find_children("*Opaque*", "MeshInstance3D", true, false):
+				(mi as MeshInstance3D).mesh = load(baked)
 		var wings: Array = []
 		for child in model.find_children("*Wing*", "Node3D", true, false):
 			wings.append(child)

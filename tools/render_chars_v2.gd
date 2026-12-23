@@ -90,6 +90,11 @@ func _load_job() -> void:
 			var wm := ShaderMaterial.new()
 			wm.shader = load("res://assets/shaders/wing.gdshader")
 			(w as MeshInstance3D).material_override = wm
+	# use the baked body mesh (softer underside, faint banding in vertex colours)
+	var baked := "res://assets/characters_v2_trial/fly_body_shaded.res" if String(job[1]).contains("fly") else "res://assets/characters_v2_trial/mosquito_body_shaded.res"
+	if ResourceLoader.exists(baked):
+		for mi in model.find_children("*Opaque*", "MeshInstance3D", true, false):
+			(mi as MeshInstance3D).mesh = load(baked)
 	# spread the wings so the silhouette reads (same nodes main.gd animates)
 	var open_amt: float = job[5]
 	for w in model.find_children("*Wing*", "Node3D", true, false):
