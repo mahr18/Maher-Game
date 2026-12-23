@@ -111,6 +111,24 @@ body {
 
 		<script src="index.js"></script>
 		<script>
+// BUZZ WAR build cache-buster: index.pck keeps a 10-minute browser cache, so tag
+// its request with this build id. Bump BUILD every time a new export is published.
+(function () {
+	var BUILD = '050c';
+	var orig = window.fetch;
+	window.fetch = function (input, init) {
+		try {
+			var url = (typeof input === 'string') ? input : (input && input.url);
+			if (url && /(^|\/)index\.pck(\?|$)/.test(url) && url.indexOf('v=') === -1) {
+				var busted = url + (url.indexOf('?') === -1 ? '?' : '&') + 'v=' + BUILD;
+				input = (typeof input === 'string') ? busted : new Request(busted, input);
+			}
+		} catch (e) { /* fall through to the original request */ }
+		return orig.call(this, input, init);
+	};
+}());
+</script>
+		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16208280,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
