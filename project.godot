@@ -23,6 +23,7 @@ config/version="0.6.2"
 config/features=PackedStringArray("4.8")
 
 [autoload]
+Player="*res://view/player_state.gd"
 
 Sfx="*res://view/sfx.gd"
 

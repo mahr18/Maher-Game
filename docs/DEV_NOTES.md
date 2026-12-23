@@ -30,6 +30,11 @@ launch. Maher's rule is that a player must not lose season progress between
 sessions, and the profile screen's dev line cannot be reworded to
 "progress saved on this device" until this is true.
 
+Status: steps 1-2 done (`view/player_state.gd`, autoload `Player`, atomic
+save to `user://player.json`, save on change and on pause/close). Restart test:
+`tests/test_persist_write.gd` then `tests/test_persist_read.gd`, prints PERSIST
+PASS across two processes. Steps 4-6 remain.
+
 Plan:
 1. New `view/player_state.gd` (autoload `Player`): fields name, level, xp,
    xp_next, coins, gems, trophies, wins, matches, best_win_pct, best_player,
