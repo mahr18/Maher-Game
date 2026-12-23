@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" load_steps=4 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/OpenSans_SemiBold.woff2" id="1_base"]
+[ext_resource type="FontFile" path="res://assets/fonts/Vazirmatn_Regular.woff2" id="2_ar"]
+[ext_resource type="FontFile" path="res://assets/fonts/Vazirmatn_Bold.woff2" id="3_ar_bold"]
+
+[resource]
+base_font = ExtResource("1_base")
+fallbacks = Array[Font]([ExtResource("2_ar"), ExtResource("3_ar_bold")])
